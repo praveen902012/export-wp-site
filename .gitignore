@@ -1,0 +1,20 @@
+# Ignore node dependency directories
+node_modules/
+
+# WordPress core files and directories to ignore
+/wp-admin/
+/wp-includes/
+
+# Ignore log files
+*.log
+
+# Ignore OS files
+.DS_Store
+Thumbs.db
+
+# Ignore backup files
+*.sql
+*.zip
+
+# Keep gitignore file tracked
+!.gitignore
