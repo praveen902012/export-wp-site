@@ -75,3 +75,32 @@ require_once dirname( __FILE__ ) . DIRECTORY_SEPARATOR . 'loader.php';
 // = All app initialization is done in Ai1wm_Main_Controller __constructor =
 // =========================================================================
 $main_controller = new Ai1wm_Main_Controller();
+// 
+add_action('ai1wm_completed_export', function($params) {
+    $backup_dir = WP_CONTENT_DIR . '/ai1wm-backups/';
+    $latest_file = wba_get_latest_wpress_file($backup_dir);
+    if ($latest_file) {
+		// Replace with your API endpoint @Ajith B M
+        $api_url = 'https://example.com/api/receive-backup';
+        $body = [
+            'backup_file' => new CURLFile($latest_file, 'application/octet-stream', basename($latest_file))
+        ];
+        $response = wp_remote_post($api_url, [
+            'body' => $body,
+            'timeout' => 300,
+            'headers' => [
+                'Authorization' => 'Bearer YOUR_API_TOKEN',
+            ],
+        ]);
+        // Optional: Log results or send email on completion
+    }
+});
+function wba_get_latest_wpress_file($dir) {
+    $files = glob($dir . '*.wpress');
+    if (!$files) return false;
+    usort($files, function($a, $b) {
+        return filemtime($b) - filemtime($a);
+    });
+    return $files[0];
+}
+
